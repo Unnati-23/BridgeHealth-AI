@@ -43,7 +43,7 @@ No typing. No English. No doctor required to get started.
 
 ## Demo Video
 
-> [YouTube Link — 2-minute demo video]
+> [YouTube Link — 2-minute demo video]youtube link updated
 
 ---
 
