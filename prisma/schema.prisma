@@ -1,0 +1,42 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model UserProfile {
+  id             String   @id @default("default")
+  name           String?
+  userEmail      String?
+  caregiverEmail String?
+  caregiverPhone String?
+  zipCode        String?
+  updatedAt      DateTime @updatedAt
+}
+
+model HealthRecord {
+  id                String   @id @default(cuid())
+  severity          String
+  summary           String
+  symptoms          String
+  analysis          String
+  agentLog          String?
+  carePlan          String?
+  medications       String?
+  trendAnalysis     String?
+  nearbyClinics     String?
+  appointmentPrep   String?
+  followupScheduled Boolean  @default(false)
+  followupSent      Boolean  @default(false)
+  createdAt         DateTime @default(now())
+}
+
+model FollowUp {
+  id        String   @id @default(cuid())
+  recordId  String
+  dueAt     DateTime
+  sent      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
